@@ -219,8 +219,10 @@ function initLightbox() {
   const show = (index) => {
     current = (index + items.length) % items.length;
     const item = items[current];
-    source.srcset = item.dataset.webp || '';
-    img.src = item.href;
+    // В светлой теме сайта — светлый вариант скриншота, если он есть
+    const light = document.documentElement.dataset.theme === 'light' && item.dataset.lightHref;
+    source.srcset = (light ? item.dataset.lightWebp : item.dataset.webp) || '';
+    img.src = light ? item.dataset.lightHref : item.href;
     img.alt = [item.dataset.title, item.dataset.caption].filter(Boolean).join(': ');
     title.textContent = item.dataset.title || '';
     text.textContent = item.dataset.caption || '';

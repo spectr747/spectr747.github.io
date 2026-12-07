@@ -670,6 +670,21 @@ h3 {
   transition: transform 0.4s;
 }
 
+/* Скриншот работы в цвет темы сайта: тёмный или светлый вариант дашборда.
+   Скрытый вариант с loading="lazy" браузер не загружает. */
+.work-pic {
+  display: block;
+}
+
+.work-pic--light,
+[data-theme='light'] .work-pic--dark {
+  display: none;
+}
+
+[data-theme='light'] .work-pic--light {
+  display: block;
+}
+
 .work-link:hover .work-img {
   transform: scale(1.04);
 }
